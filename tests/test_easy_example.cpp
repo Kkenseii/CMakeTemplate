@@ -1,7 +1,8 @@
 // Copyright 2024 Marina Usova
 
 #include <gtest/gtest.h>
-#include "../lib_easy_example/easy_example.h"
+#include "../Algorithms/Algorithms.h"
+#include "../lib_stack_on_mass/stack_on_mass.h"
 
 #define EPSILON 0.000001
 
@@ -47,4 +48,19 @@ TEST(TestEasyExampleLib, throw_when_try_div_by_zero) {
 
   // Act & Assert
   ASSERT_ANY_THROW(division(x, y));
+}
+
+TEST(TestStackOnMass, check_all_is_fine) {
+    std::string str = "( ( ) ) { } [ ]";
+    EXPECT_TRUE(check_breckets(str), true);
+}
+
+TEST(TestStackOnMass, check_one_opened_brecket) {
+    std::string str = "( ( ) ) { } [";
+    EXPECT_EQ(check_breckets(str), false);
+}
+
+TEST(TestStackOnMass, check_one_closed_brecket) {
+    std::string str = "( ( ) ) { } ]";
+    EXPECT_EQ(check_breckets(str), false);
 }
