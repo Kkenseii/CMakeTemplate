@@ -5,7 +5,8 @@
 #include <stdexcept>
 #include <string>
 
-#include "queue_on_mass.h"
+//#include "queue_on_mass.h"
+#include "queue_on_list.h"
 
 TEST(QueueOnMassTest, NewQueueIsEmpty) {
     QueueOnMass<int> q(5);

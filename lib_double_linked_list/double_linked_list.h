@@ -1,290 +1,295 @@
 // Copyright 2026 Fomin Egor
 
-#ifndef LIB__
-#define LIB__
+#ifndef LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H
+#define LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H
 
+#include <cstddef>
+#include <stdexcept>
 
 template<typename T>
 struct TNode {
-	T _data;
-	TNode* _prev;
-	TNode* _next;
-	explicit TNode(const T& value, TNode* _prev_node = nullptr, TNode* _next_node = nullptr) : _data(value), _prev(_prev_node), _next(_next_node) {}
+    T _data;
+    TNode* _prev;
+    TNode* _next;
+    explicit TNode(const T& value, TNode* prev_node = nullptr,
+        TNode* next_node = nullptr)
+        : _data(value), _prev(prev_node), _next(next_node) {
+    }
 };
 
 template<typename T>
 class DoubleLinkedList {
-	TNode<T>* _head;
-	TNode<T>* _tail;
-	size_t _size;
+    TNode<T>* _head;
+    TNode<T>* _tail;
+    size_t _size;
 
- public:
+public:
+    template<class Type>
+    class Iterator {
+    private:
+        Type* _cur;
+        friend class DoubleLinkedList;
 
-	template<class Type>
-	class Iterator {
-	 private:
-		 Type* _cur; //TNode<T>* _cur 
-		 friend class DoubleLinkedList;
+    public:
+        explicit Iterator(Type* cur = nullptr) {
+            _cur = cur;
+        }
 
-	 public:
-		explicit Iterator(Type* cur = nullptr) {
-			_cur = cur;
-		}
+        Iterator(const Iterator& other) = default;
 
-		Iterator& operator=(const Iterator& other) noexcept {
-			if (this != &other) {
-				_cur = other._cur;
-			}
-			return *this;
-		}
+        Iterator& operator=(const Iterator& other) noexcept {
+            if (this != &other) {
+                _cur = other._cur;
+            }
+            return *this;
+        }
 
-		bool operator==(const Iterator& other) const noexcept {
-			return _cur == other._cur;
-		}
-		bool operator!=(const Iterator& other) const noexcept {
-			return _cur != other._cur;
-		}
+        bool operator==(const Iterator& other) const noexcept {
+            return _cur == other._cur;
+        }
+        bool operator!=(const Iterator& other) const noexcept {
+            return _cur != other._cur;
+        }
 
-		Iterator& operator++() noexcept {
-			_cur = _cur->_next;
-			return *this;
-		}
+        Iterator& operator++() noexcept {
+            _cur = _cur->_next;
+            return *this;
+        }
 
-		Iterator& operator++(int) noexcept {
-			Iterator temp = *this;
-			_cur = _cur->_next;
-			return temp;
-		}
+        Iterator operator++(int) noexcept {
+            Iterator temp = *this;
+            _cur = _cur->_next;
+            return temp;
+        }
 
-		Iterator& operator+=(int n) noexcept {
-			fot(int i = 0; i < n; i++) {
-				_cur = _cur->_next;
-			}
-			return *this;
-		}
-		
-		Iterator operator+(int n) const {
-			Iterator result = *this;
-			result += n;
-			return result;
-		}
+        Iterator& operator+=(int n) noexcept {
+            for (int i = 0; i < n; i++) {
+                _cur = _cur->_next;
+            }
+            return *this;
+        }
 
-		Iterator& operator--() noexcept {
-			_cur = _cur->_prev;
-			return *this;
-		}
+        Iterator operator+(int n) const {
+            Iterator result = *this;
+            result += n;
+            return result;
+        }
 
-		Iterator& operator--(int) noexcept {
-			Iterator temp = *this;
-			_cur = _cur->_prev;
-			return temp;
-		}
+        Iterator& operator--() noexcept {
+            _cur = _cur->_prev;
+            return *this;
+        }
 
-		Iterator& operator-=(int n) {
-			for (int i = 0; i < n; ++i) {
-				_cur = _cur->prev;
-			}
-			return *this;
-		}
+        Iterator operator--(int) noexcept {
+            Iterator temp = *this;
+            _cur = _cur->_prev;
+            return temp;
+        }
 
-		Iterator operator-(int n) const {
-			Iterator result = *this;
-			result -= n;
-			return result;
-		}
+        Iterator& operator-=(int n) {
+            for (int i = 0; i < n; ++i) {
+                _cur = _cur->_prev;
+            }
+            return *this;
+        }
 
-		auto& operator*() const noexcept {
-			return _cur->_data;
-		}
+        Iterator operator-(int n) const {
+            Iterator result = *this;
+            result -= n;
+            return result;
+        }
 
-		auto* operator->() const noexcept {
-			return &(_cur->_data);
-		}
-	};
+        auto& operator*() const noexcept {
+            return _cur->_data;
+        }
 
-	typedef Iterator<TNode<T>> iterator;
-	typedef Iterator<const TNode<T>> const_iterator;
+        auto* operator->() const noexcept {
+            return &(_cur->_data);
+        }
+    };
 
-	Iterator begin() noexcept {
-		return Iterator(_head);
-	}
+    typedef Iterator<TNode<T>> iterator;
+    typedef Iterator<const TNode<T>> const_iterator;
 
-	Iterator end() noexcept {
-		return Iterator(nullptr);
-	}
+    iterator begin() noexcept {
+        return iterator(_head);
+    }
 
-	const_iterator begin() const noexcept {
-		return const_iterator(_head);
-	}
+    iterator end() noexcept {
+        return iterator(nullptr);
+    }
 
-	const_iterator end() const noexcept {
-		return const_iterator(nullptr);
-	}
+    const_iterator begin() const noexcept {
+        return const_iterator(_head);
+    }
 
-	bool empty() const noexcept {
-		return _size == 0;
-	}
+    const_iterator end() const noexcept {
+        return const_iterator(nullptr);
+    }
 
-	size_t size() const noexcept {
-		return _size;
-	}
+    bool empty() const noexcept {
+        return _size == 0;
+    }
 
-	T& front() {
-		if (_head == nullptr) {
-			throw std::out_of_range("List is empty");
-		}
-		return _head->_data;
-	}
+    size_t size() const noexcept {
+        return _size;
+    }
 
-	const T& front() const {
-		if (_head == nullptr) {
-			throw std::out_of_range("empty list");
-		}
-		return _head->data;
-	}
+    T& front() {
+        if (_head == nullptr) {
+            throw std::out_of_range("List is empty");
+        }
+        return _head->_data;
+    }
 
-	T& back() {
-		if (_tail == nullptr) {
-			throw std::out_of_range("empty list");
-		}
-		return _tail->data;
-	}
+    const T& front() const {
+        if (_head == nullptr) {
+            throw std::out_of_range("empty list");
+        }
+        return _head->_data;
+    }
 
-	const T& back() const {
-		if (_tail == nullptr) {
-			throw std::out_of_range("empty list");
-		}
-		return _tail->data;
-	}
+    T& back() {
+        if (_tail == nullptr) {
+            throw std::out_of_range("empty list");
+        }
+        return _tail->_data;
+    }
 
-	void push_back(const T& value) {
-		TNode<T>* node = new TNode<T>(value, _tail, nullptr);
-		if (_tail == nullptr) {
-			_head = node;
-		}
-		else {
-			_tail->next = node;
-		}
-		_tail = node;
-		_size++;
-	}
+    const T& back() const {
+        if (_tail == nullptr) {
+            throw std::out_of_range("empty list");
+        }
+        return _tail->_data;
+    }
 
-	void push_front(const T& value) {
-		TNode<T>* node = new TNode<T>(value, nullptr, _head);
-		if (_head == nullptr) {
-			_tail = node;
-		}
-		else {
-			_head->prev = node;
-		}
-		_head = node;
-		_size++;
-	}
+    void push_back(const T& value) {
+        TNode<T>* node = new TNode<T>(value, _tail, nullptr);
+        if (_tail == nullptr) {
+            _head = node;
+        }
+        else {
+            _tail->_next = node;
+        }
+        _tail = node;
+        _size++;
+    }
 
-	iterator insert(iterator pos, const T& value) {
-		if (pos._cur == nullptr) {
-			push_back(value);
-			return iterator(_tail);
-		}
-		if (pos._cur == _head) {
-			push_front(value);
-			return iterator(_head);
-		}
-		TNode<T>* next = pos._cur;
-		TNode<T>* prev = next->prev;
-		TNode<T>* node = new TNode<T>(value, prev, next);
-		prev->next = node;
-		next->prev = node;
-		_size++;
-		return iterator(node);
-	}
+    void push_front(const T& value) {
+        TNode<T>* node = new TNode<T>(value, nullptr, _head);
+        if (_head == nullptr) {
+            _tail = node;
+        }
+        else {
+            _head->_prev = node;
+        }
+        _head = node;
+        _size++;
+    }
 
-	iterator erase(iterator pos) {
-		if (pos._cur == nullptr) {
-			throw std::invalid_argument("erase at end");
-		}
-		TNode<T>* node = pos._cur;
-		TNode<T>* next = node->next;
-		if (node->prev == nullptr) {
-			_head = node->next;
-		}
-		else {
-			node->prev->next = node->next;
-		}
-		if (node->next == nullptr) {
-			_tail = node->prev;
-		}
-		else {
-			node->next->prev = node->prev;
-		}
-		delete node;
-		_size--;
-		return iterator(next);
-	}
+    iterator insert(iterator pos, const T& value) {
+        if (pos._cur == nullptr) {
+            push_back(value);
+            return iterator(_tail);
+        }
+        if (pos._cur == _head) {
+            push_front(value);
+            return iterator(_head);
+        }
+        TNode<T>* next = pos._cur;
+        TNode<T>* prev = next->_prev;
+        TNode<T>* node = new TNode<T>(value, prev, next);
+        prev->_next = node;
+        next->_prev = node;
+        _size++;
+        return iterator(node);
+    }
 
-	void pop_front() {
-		if (_head == nullptr) {
-			throw std::out_of_range("empty list");
-		}
-		erase(iterator(_head));
-	}
+    iterator erase(iterator pos) {
+        if (pos._cur == nullptr) {
+            throw std::invalid_argument("erase at end");
+        }
+        TNode<T>* node = pos._cur;
+        TNode<T>* next = node->_next;
+        if (node->_prev == nullptr) {
+            _head = node->_next;
+        }
+        else {
+            node->_prev->_next = node->_next;
+        }
+        if (node->_next == nullptr) {
+            _tail = node->_prev;
+        }
+        else {
+            node->_next->_prev = node->_prev;
+        }
+        delete node;
+        _size--;
+        return iterator(next);
+    }
 
-	void pop_back() {
-		if (_tail == nullptr) {
-			throw std::out_of_range("empty list");
-		}
-		erase(iterator(_tail));
-	}
+    void pop_front() {
+        if (_head == nullptr) {
+            throw std::out_of_range("empty list");
+        }
+        erase(iterator(_head));
+    }
 
-	void clear() {
-		while (_head != nullptr) {
-			pop_front();
-		}
-	}
+    void pop_back() {
+        if (_tail == nullptr) {
+            throw std::out_of_range("empty list");
+        }
+        erase(iterator(_tail));
+    }
 
-	iterator find(const T& value) {
-		for (iterator it = begin(); it != end(); ++it) {
-			if (*it == value) {
-				return it;
-			}
-		}
-		return end();
-	}
+    void clear() {
+        while (_head != nullptr) {
+            pop_front();
+        }
+    }
 
-	const_iterator find(const T& value) const {
-		for (const_iterator it = begin(); it != end(); it++) {
-			if (*it == value) {
-				return it;
-			}
-		}
-		return end();
-	}
+    iterator find(const T& value) {
+        for (iterator it = begin(); it != end(); ++it) {
+            if (*it == value) {
+                return it;
+            }
+        }
+        return end();
+    }
 
-	DoubleLinkedList() : _head(nullptr), _tail(nullptr), _size(0) {}
+    const_iterator find(const T& value) const {
+        for (const_iterator it = begin(); it != end(); it++) {
+            if (*it == value) {
+                return it;
+            }
+        }
+        return end();
+    }
 
-	DoubleLinkedList(const List& other) {
-		_head = nullptr;
-		_tail = nullptr;
-		_size = 0;
-		for (const_iterator it = other.begin(); it != other.end(); ++it) {
-			push_back(*it);
-		}
-	}
+    DoubleLinkedList() : _head(nullptr), _tail(nullptr), _size(0) {}
 
-	~DoubleLinkedList() {
-		clear();
-	}
+    DoubleLinkedList(const DoubleLinkedList& other) {
+        _head = nullptr;
+        _tail = nullptr;
+        _size = 0;
+        for (const_iterator it = other.begin(); it != other.end(); ++it) {
+            push_back(*it);
+        }
+    }
 
-	DoubleLinkedList& operator=(const DoubleLinkedList& other) {
-		if (this != &other) {
-			clear();
-			for (const_iterator it = other.begin(); it != other.end(); it++) {
-				push_back(*it);
-			}
-		}
-		return *this;
-	}
+    ~DoubleLinkedList() {
+        clear();
+    }
 
+    DoubleLinkedList& operator=(const DoubleLinkedList& other) {
+        if (this != &other) {
+            clear();
+            for (const_iterator it = other.begin(); it != other.end(); it++) {
+                push_back(*it);
+            }
+        }
+        return *this;
+    }
 };
 
-#endif  // LIB__
+#endif  // LIB_DOUBLE_LINKED_LIST_DOUBLE_LINKED_LIST_H

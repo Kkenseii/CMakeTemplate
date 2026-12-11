@@ -62,11 +62,11 @@ void StackOnMass<T>::push(const T& el) {
 template<typename T>
 T StackOnMass<T>::pop() {
 	if (is_empty()) {
-		throw std::invalid_argument("Stack is empty!");
-	}
-	T poped = _data[_top];
-	_top--;
-	return poped;
+    	throw std::invalid_argument("Stack is empty!");
+    }
+    T poped = _data[_top];
+    _top--;
+    return poped;
 }
 
 template<typename T>

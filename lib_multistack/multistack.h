@@ -152,10 +152,6 @@ void MultiStack<T>::check_index(size_t index) const {
     }
 }
 
-// Перепаковка: стеку index нужна хотя бы одна свободная ячейка.
-// Свободная память (кроме одной ячейки для index) делится между стеками
-// пропорционально числу элементов, остаток раздаётся по кругу,
-// начиная с index. Затем элементы сдвигаются на новые места.
 template<typename T>
 void MultiStack<T>::repack(size_t index) {
     size_t n = _count.size();
@@ -180,7 +176,7 @@ void MultiStack<T>::repack(size_t index) {
         pos += new_cap[i];
     }
 
-    // Сначала стеки, которые сдвигаются влево (слева направо),
+    // Сначала стеки, которые сдвигаются влево (слева направо)
     for (size_t i = 0; i < n; i++) {
         if (new_left[i] < _left[i]) {
             for (size_t k = 0; k < _count[i]; k++) {
@@ -188,7 +184,7 @@ void MultiStack<T>::repack(size_t index) {
             }
         }
     }
-    // затем стеки, которые сдвигаются вправо (справа налево).
+    // затем стеки, которые сдвигаются вправо (справа налево)
     for (size_t i = n; i-- > 0;) {
         if (new_left[i] > _left[i]) {
             for (size_t k = _count[i]; k-- > 0;) {
