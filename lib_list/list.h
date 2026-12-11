@@ -23,11 +23,13 @@ class List {
     TNode<T>* _head;
     TNode<T>* _tail;
     size_t _size;
+
 public:
     template <class Type>
     class Iterator {
         Type* _cur;
         friend class List;
+
     public:
         explicit Iterator(Type* cur = nullptr) {
             _cur = cur;

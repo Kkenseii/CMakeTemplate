@@ -1,28 +1,28 @@
 // Copyright 2026 Fomin Egor
 
-#ifndef LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H
-#define LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H
+#ifndef LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H_
+#define LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H_
 
 #include <cstddef>
 #include <stdexcept>
 
 
 class DSU {
- private:
-  size_t* _parent;
-  size_t _size;
-  size_t* _rank;
+private:
+    size_t* _parent;
+    size_t _size;
+    size_t* _rank;
 
-  size_t find_root(size_t index);
+    size_t find_root(size_t index);
 
- public:
-  explicit DSU(size_t size);
-  DSU(const DSU& other);
-  DSU& operator=(const DSU& other);
-  ~DSU();
+public:
+    explicit DSU(size_t size);
+    DSU(const DSU& other);
+    DSU& operator=(const DSU& other);
+    ~DSU();
 
-  void unite(size_t a, size_t b);
-  size_t find(size_t num);
+    void unite(size_t a, size_t b);
+    size_t find(size_t num);
 };
 
 DSU::DSU(size_t size) : _parent(new size_t[size]), _size(size),
@@ -94,4 +94,4 @@ void DSU::unite(size_t a, size_t b) {
     }
 }
 
-#endif  // LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H
+#endif  // LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H__

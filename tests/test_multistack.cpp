@@ -2,13 +2,14 @@
 
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cstddef>
 #include <random>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
-#include "multistack.h"
+#include "../lib_multistack/multistack.h"
 
 TEST(MultiStackTest, ZeroStacksThrows) {
     EXPECT_THROW(MultiStack<int>(0, 10), std::invalid_argument);
@@ -91,7 +92,7 @@ TEST(MultiStackTest, StacksAreIndependent) {
 }
 
 TEST(MultiStackTest, FillOwnPartWithoutRepack) {
-    // 14 €чеек, 3 стека: части по 5, 5 и 4 €чейки
+    // 14 cells, 3 stacks: parts of 5, 5 and 4 cells
     MultiStack<int> ms(3, 14);
     for (int i = 0; i < 4; i++) {
         ms.push(2, i);
@@ -110,7 +111,7 @@ TEST(MultiStackTest, ScenarioFromTask) {
     ms.push(2, 4);
     ms.pop(0);
     ms.push(0, 4);
-    ms.push(2, 5);  // у третьего стека закончилось место: перепаковка
+    ms.push(2, 5);  // the third stack ran out of space: repack
 
     EXPECT_EQ(ms.count(0), 2u);
     EXPECT_EQ(ms.count(1), 0u);
@@ -127,7 +128,7 @@ TEST(MultiStackTest, ScenarioFromTask) {
 
 TEST(MultiStackTest, RepackKeepsAllElements) {
     MultiStack<int> ms(3, 9);
-    // каждый стек заполн€етс€ до своей границы (по 3 €чейки)
+    // each stack is filled up to its boundary (3 cells each)
     for (int i = 0; i < 3; i++) {
         ms.push(0, i);
         ms.push(1, 10 + i);
@@ -135,7 +136,7 @@ TEST(MultiStackTest, RepackKeepsAllElements) {
     }
     ms.pop(1);
     ms.pop(1);
-    // у стека 0 нет места, но есть свободные €чейки у стека 1
+    // stack 0 has no space, but stack 1 has free cells
     ms.push(0, 3);
     ms.push(0, 4);
     EXPECT_EQ(ms.count(0), 5u);
@@ -160,7 +161,7 @@ TEST(MultiStackTest, RepackMovesStacksInBothDirections) {
     for (int i = 0; i < 4; i++) {
         ms.push(2, 200 + i);
     }
-    // переполнение стека 0: стек 1 почти пуст, границы смещаютс€
+    // stack 0 overflows: stack 1 is almost empty, boundaries shift
     ms.push(0, 4);
     ms.push(0, 5);
     for (int i = 5; i >= 0; i--) {
@@ -222,7 +223,7 @@ TEST(MultiStackTest, PushToAnotherStackAfterFullAndPop) {
     ms.push(1, 3);
     ms.push(1, 4);
     ms.pop(1);
-    ms.push(0, 5);  // стеку 0 нужна €чейка стека 1
+    ms.push(0, 5);  // stack 0 needs a cell of stack 1
     EXPECT_EQ(ms.pop(0), 5);
     EXPECT_EQ(ms.pop(0), 2);
     EXPECT_EQ(ms.pop(0), 1);
@@ -241,7 +242,7 @@ TEST(MultiStackTest, SingleStack) {
 
 TEST(MultiStackTest, MemorySmallerThanStacksCount) {
     MultiStack<int> ms(3, 2);
-    ms.push(2, 1);  // у этого стека изначально 0 €чеек
+    ms.push(2, 1);  // this stack initially has 0 cells
     ms.push(1, 2);
     EXPECT_TRUE(ms.is_full());
     EXPECT_THROW(ms.push(0, 3), std::invalid_argument);
@@ -258,7 +259,7 @@ TEST(MultiStackTest, ZeroMemoryAlwaysFull) {
 TEST(MultiStackTest, PushToStackWithZeroCapacityAfterRepack) {
     MultiStack<int> ms(3, 6);
     for (int i = 0; i < 6; i++) {
-        ms.push(0, i);  // стек 0 забирает всю пам€ть, у остальных 0 €чеек
+        ms.push(0, i);  // stack 0 takes all memory, the others have 0 cells
     }
     for (int i = 0; i < 3; i++) {
         ms.pop(0);
@@ -280,7 +281,7 @@ TEST(MultiStackTest, RepackWhenAllOtherStacksAreEmpty) {
     for (int i = 0; i < 6; i++) {
         ms.pop(0);
     }
-    // все стеки пусты, но у стека 1 нет €чеек
+    // all stacks are empty, but stack 1 has no cells
     ms.push(1, 7);
     EXPECT_EQ(ms.top(1), 7);
 }
@@ -329,7 +330,7 @@ TEST(MultiStackTest, CopyCanRepackIndependently) {
     ms.push(0, 1);
     ms.push(0, 2);
     MultiStack<int> copy(ms);
-    copy.push(0, 3);  // перепаковка в копии
+    copy.push(0, 3);  // repack in the copy
     copy.push(0, 4);
     EXPECT_EQ(copy.count(0), 4u);
     EXPECT_EQ(ms.count(0), 2u);

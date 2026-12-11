@@ -176,7 +176,7 @@ void MultiStack<T>::repack(size_t index) {
         pos += new_cap[i];
     }
 
-    // Сначала стеки, которые сдвигаются влево (слева направо)
+    // First the stacks that move left (left to right)
     for (size_t i = 0; i < n; i++) {
         if (new_left[i] < _left[i]) {
             for (size_t k = 0; k < _count[i]; k++) {
@@ -184,7 +184,7 @@ void MultiStack<T>::repack(size_t index) {
             }
         }
     }
-    // затем стеки, которые сдвигаются вправо (справа налево)
+    // then the stacks that move right (right to left)
     for (size_t i = n; i-- > 0;) {
         if (new_left[i] > _left[i]) {
             for (size_t k = _count[i]; k-- > 0;) {
@@ -197,4 +197,4 @@ void MultiStack<T>::repack(size_t index) {
     _cap = new_cap;
 }
 
-#endif  // LIB_MULTI_STACK_MULTI_STACK_H_
+#endif  // LIB_MULTISTACK_MULTISTACK_H_

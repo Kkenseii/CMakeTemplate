@@ -1,5 +1,7 @@
-#ifndef LIB_STACK_ON_MASS_STACK_ON_MASS_H_
-#define LIB_STACK_ON_MASS_STACK_ON_MASS_H_
+// Copyright 2026 Fomin Egor
+
+#ifndef LIB_STACK_ON_LIST_STACK_ON_LIST_H_
+#define LIB_STACK_ON_LIST_STACK_ON_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -62,4 +64,4 @@ bool StackOnMass<T>::is_full() const noexcept {
     return _list.size() == _capacity;
 }
 
-#endif
+#endif  // LIB_STACK_ON_LIST_STACK_ON_LIST_H_

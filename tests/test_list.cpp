@@ -1,6 +1,8 @@
+// Copyright 2026 Fomin Egor
+
 #include <gtest/gtest.h>
 
-#include "list.h"
+#include "../lib_list/list.h"
 
 TEST(IteratorTest, DereferenceModifies) {
     List<int> l;

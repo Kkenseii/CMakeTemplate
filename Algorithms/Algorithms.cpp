@@ -1,7 +1,9 @@
 // Copyright 2026 Fomin Egor
 
-#include <stdexcept>
 #include "../Algorithms/Algorithms.h"
+
+#include <stdexcept>
+#include <string>
 
 float division(int a, int b) {
     if (b == 0) {
@@ -10,31 +12,26 @@ float division(int a, int b) {
     return static_cast<float>(a) / b;
 }
 
-
 bool check_breckets(std::string expression) {
     StackOnMass<char> stack(expression.size());
 
-    for (int i = 0; i < expression.size(); i++) {
-        if (expression[i] == '(' ||
-            expression[i] == '[' || 
-            expression[i] == '{' ) {
-            stack.push(expression[i]);
-        } 
-        else if (expression[i] == ')' ||
-            expression[i] == ']' ||
-            expression[i] == '}'){
+    for (size_t i = 0; i < expression.size(); i++) {
+        char c = expression[i];
+        if (c == '(' || c == '[' || c == '{') {
+            stack.push(c);
+        }
+        else if (c == ')' || c == ']' || c == '}') {
             if (stack.is_empty()) {
                 return false;
             }
-            if ((expression[i] == ')' && stack.top() == '(') ||
-                (expression[i] == '}' && stack.top() == '{') ||
-                (expression[i] == ']' && stack.top() == '[')) {
-
-                char tmp = stack.pop();
+            if ((c == ')' && stack.top() == '(') ||
+                (c == '}' && stack.top() == '{') ||
+                (c == ']' && stack.top() == '[')) {
+                stack.pop();
             }
-            else if ((expression[i] == ')' && stack.top() == '(') ||
-                (expression[i] == '}' && stack.top() == '{') ||
-                (expression[i] == ']' && stack.top() == '[')) return false;
+            else {
+                return false;
+            }
         }
     }
 

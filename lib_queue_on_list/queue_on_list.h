@@ -1,5 +1,7 @@
-#ifndef LIB_QUEUE_ON_MASS_QUEUE_ON_MASS_H_
-#define LIB_QUEUE_ON_MASS_QUEUE_ON_MASS_H_
+// Copyright 2026 Fomin Egor
+
+#ifndef LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_
+#define LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_
 
 #include <cstddef>
 #include <stdexcept>
@@ -71,4 +73,4 @@ bool QueueOnMass<T>::is_full() const noexcept {
     return _list.size() == _capacity;
 }
 
-#endif
+#endif  // LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_
