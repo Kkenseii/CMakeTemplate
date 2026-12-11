@@ -372,18 +372,15 @@ TEST(MultiStackTest, RandomOperationsMatchModel) {
         if (gen() % 2 == 0) {
             if (total == kSize) {
                 EXPECT_THROW(ms.push(index, step), std::invalid_argument);
-            }
-            else {
+            } else {
                 ms.push(index, step);
                 model[index].push_back(step);
                 total++;
             }
-        }
-        else {
+        } else {
             if (model[index].empty()) {
                 EXPECT_THROW(ms.pop(index), std::invalid_argument);
-            }
-            else {
+            } else {
                 EXPECT_EQ(ms.pop(index), model[index].back());
                 model[index].pop_back();
                 total--;

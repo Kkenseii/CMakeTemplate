@@ -16,7 +16,7 @@ class MultiStack {
     void check_index(size_t) const;
     void repack(size_t);
 
-public:
+ public:
     MultiStack(size_t, size_t);
     MultiStack(const MultiStack&);
     ~MultiStack();

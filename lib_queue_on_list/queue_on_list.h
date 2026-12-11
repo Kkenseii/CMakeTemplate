@@ -13,7 +13,7 @@ class QueueOnMass {
     List<T> _list;
     size_t _capacity;
 
-public:
+ public:
     explicit QueueOnMass(size_t capacity);
 
     void push(const T& el);

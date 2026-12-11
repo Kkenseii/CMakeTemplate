@@ -8,11 +8,11 @@
 
 template<typename T>
 class QueueOnMass {
-private:
+ private:
     T* _data;
     size_t _size, _head, _count;
 
-public:
+ public:
     explicit QueueOnMass(size_t);
     QueueOnMass(const QueueOnMass&);
     ~QueueOnMass();

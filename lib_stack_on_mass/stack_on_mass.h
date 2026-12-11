@@ -8,11 +8,11 @@
 
 template<typename T>
 class StackOnMass {
-private:
+ private:
     T* _data;
     size_t _size, _top;
 
-public:
+ public:
     explicit StackOnMass(size_t);
     StackOnMass(const StackOnMass&);
     ~StackOnMass();

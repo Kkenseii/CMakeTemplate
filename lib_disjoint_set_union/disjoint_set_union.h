@@ -8,14 +8,14 @@
 
 
 class DSU {
-private:
+ private:
     size_t* _parent;
     size_t _size;
     size_t* _rank;
 
     size_t find_root(size_t index);
 
-public:
+ public:
     explicit DSU(size_t size);
     DSU(const DSU& other);
     DSU& operator=(const DSU& other);
@@ -85,8 +85,7 @@ void DSU::unite(size_t a, size_t b) {
 
     if (_rank[root_a] < _rank[root_b]) {
         _parent[root_a] = root_b;
-    }
-    else {
+    } else {
         _parent[root_b] = root_a;
         if (_rank[root_a] == _rank[root_b]) {
             _rank[root_a]++;
@@ -94,4 +93,4 @@ void DSU::unite(size_t a, size_t b) {
     }
 }
 
-#endif  // LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H__
+#endif  // LIB_DISJOINT_SET_UNION_DISJOINT_SET_UNION_H_

@@ -23,14 +23,14 @@ class DoubleLinkedList {
     TNode<T>* _tail;
     size_t _size;
 
-public:
+ public:
     template<class Type>
     class Iterator {
-    private:
+     private:
         Type* _cur;
         friend class DoubleLinkedList;
 
-    public:
+     public:
         explicit Iterator(Type* cur = nullptr) {
             _cur = cur;
         }
@@ -167,8 +167,7 @@ public:
         TNode<T>* node = new TNode<T>(value, _tail, nullptr);
         if (_tail == nullptr) {
             _head = node;
-        }
-        else {
+        } else {
             _tail->_next = node;
         }
         _tail = node;
@@ -179,8 +178,7 @@ public:
         TNode<T>* node = new TNode<T>(value, nullptr, _head);
         if (_head == nullptr) {
             _tail = node;
-        }
-        else {
+        } else {
             _head->_prev = node;
         }
         _head = node;
@@ -213,14 +211,12 @@ public:
         TNode<T>* next = node->_next;
         if (node->_prev == nullptr) {
             _head = node->_next;
-        }
-        else {
+        } else {
             node->_prev->_next = node->_next;
         }
         if (node->_next == nullptr) {
             _tail = node->_prev;
-        }
-        else {
+        } else {
             node->_next->_prev = node->_prev;
         }
         delete node;

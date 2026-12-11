@@ -9,22 +9,21 @@
 
 namespace {
 
-    struct Point {
-        int x;
-        int y;
-        bool operator==(const Point& o) const { return x == o.x && y == o.y; }
-    };
+struct Point {
+  int x;
+  int y;
+  bool operator==(const Point& o) const { return x == o.x && y == o.y; }
+};
 
-
-    DoubleLinkedList<int> make_list(int n) {
-        DoubleLinkedList<int> l;
-        for (int i = 1; i <= n; i++) {
-            l.push_back(i);
-        }
-        return l;
-    }
-
+DoubleLinkedList<int> make_list(int n) {
+  DoubleLinkedList<int> l;
+  for (int i = 1; i <= n; i++) {
+    l.push_back(i);
+  }
+  return l;
 }
+
+}  // namespace
 
 // ------------------------- Constructors, size ---------------------------
 

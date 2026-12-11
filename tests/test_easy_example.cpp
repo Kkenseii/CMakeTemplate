@@ -1,6 +1,8 @@
 // Copyright 2024 Marina Usova
 
 #include <gtest/gtest.h>
+
+#include <string>
 #include "../Algorithms/Algorithms.h"
 #include "../lib_stack_on_mass/stack_on_mass.h"
 

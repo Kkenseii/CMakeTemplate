@@ -19,8 +19,7 @@ bool check_breckets(std::string expression) {
         char c = expression[i];
         if (c == '(' || c == '[' || c == '{') {
             stack.push(c);
-        }
-        else if (c == ')' || c == ']' || c == '}') {
+        } else if (c == ')' || c == ']' || c == '}') {
             if (stack.is_empty()) {
                 return false;
             }
@@ -28,8 +27,7 @@ bool check_breckets(std::string expression) {
                 (c == '}' && stack.top() == '{') ||
                 (c == ']' && stack.top() == '[')) {
                 stack.pop();
-            }
-            else {
+            } else {
                 return false;
             }
         }

@@ -24,13 +24,13 @@ class List {
     TNode<T>* _tail;
     size_t _size;
 
-public:
+ public:
     template <class Type>
     class Iterator {
         Type* _cur;
         friend class List;
 
-    public:
+     public:
         explicit Iterator(Type* cur = nullptr) {
             _cur = cur;
         }
@@ -189,8 +189,7 @@ void List<T>::push_back(const T& value) {
     TNode<T>* node = new TNode<T>(value);
     if (_tail == nullptr) {
         _head = node;
-    }
-    else {
+    } else {
         _tail->next = node;
     }
     _tail = node;

@@ -4,7 +4,7 @@
 
 #include <stdexcept>
 
-#include "disjoint_set_union.h"
+#include "../lib_disjoint_set_union/disjoint_set_union.h"
 
 TEST(DSUTest, EachElementIsItsOwnSetInitially) {
   DSU dsu(9);

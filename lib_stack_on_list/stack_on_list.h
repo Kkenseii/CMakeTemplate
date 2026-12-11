@@ -13,7 +13,7 @@ class StackOnMass {
     List<T> _list;
     size_t _capacity;
 
-public:
+ public:
     explicit StackOnMass(size_t capacity);
 
     void push(const T& el);
