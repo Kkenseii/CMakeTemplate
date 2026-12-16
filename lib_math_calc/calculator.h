@@ -1,7 +1,7 @@
 // Copyright 2026 Fomin Egor
 
-#ifndef LIB_CALCULATOR_CALCULATOR_H_
-#define LIB_CALCULATOR_CALCULATOR_H_
+#ifndef LIB_MATH_CALC_CALCULATOR_H_
+#define LIB_MATH_CALC_CALCULATOR_H_
 
 #include <cfloat>
 #include <cstddef>
@@ -92,4 +92,4 @@ class Expression {
   std::string rpn_string() const;
 };
 
-#endif  // LIB_CALCULATOR_CALCULATOR_H_
+#endif  // LIB_MATH_CALC_CALCULATOR_H_
