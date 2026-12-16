@@ -7,8 +7,8 @@
 #include <stdexcept>
 #include <string>
 
-// #include "../lib_stack_on_mass/stack_on_mass.h"
-#include "../lib_stack_on_list/stack_on_list.h"
+#include "../lib_stack_on_mass/stack_on_mass.h"
+// #include "../lib_stack_on_list/stack_on_list.h"
 
 TEST(StackOnMassTest, NewStackIsEmpty) {
     StackOnMass<int> s(5);

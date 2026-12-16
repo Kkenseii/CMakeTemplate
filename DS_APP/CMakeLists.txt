@@ -1,1 +1,2 @@
 create_executable_project(DS_APP)
+target_link_libraries(DS_APP MathCalc)

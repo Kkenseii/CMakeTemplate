@@ -25,6 +25,7 @@ add_subdirectory(lib_list)
 add_subdirectory(lib_disjoint_set_union)
 add_subdirectory(lib_stack_on_list)
 add_subdirectory(lib_queue_on_list)
+add_subdirectory(lib_math_calc)
 
     # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
 

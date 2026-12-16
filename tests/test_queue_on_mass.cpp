@@ -6,8 +6,8 @@
 #include <stdexcept>
 #include <string>
 
-// #include "../lib_queue_on_mass/queue_on_mass.h"
-#include "../lib_queue_on_list/queue_on_list.h"
+#include "../lib_queue_on_mass/queue_on_mass.h"
+// #include "../lib_queue_on_list/queue_on_list.h"
 
 TEST(QueueOnMassTest, NewQueueIsEmpty) {
     QueueOnMass<int> q(5);
